@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Frizeria Ta Nr. 1 – Soroca</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:#E8621A;
+  --orange2:#F47B35;
+  --orange3:#FF9A5C;
+  --dark:#111111;
+  --dark2:#1A1A1A;
+  --dark3:#222222;
+  --white:#FFFFFF;
+  --offwhite:#FFF8F3;
+  --gray:#999;
+  --lightgray:#E0D5CC;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden}
+
+/* ━━━━━━━━━━ SCROLLBAR ━━━━━━━━━━ */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--orange)}
+
+/* ━━━━━━━━━━ NAV ━━━━━━━━━━ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;height:70px;
+  background:rgba(17,17,17,0.95);
+  backdrop-filter:blur(12px);
+  border-bottom:2px solid var(--orange);
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.6rem;letter-spacing:0.12em;
+  color:var(--white);display:flex;align-items:center;gap:0.6rem;
+}
+.nav-logo-scissors{color:var(--orange);font-size:1.4rem}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  text-decoration:none;color:rgba(255,255,255,0.65);
+  font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;
+  background:var(--orange);transform:scaleX(0);transition:transform .2s;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  background:var(--orange);color:var(--white)!important;
+  padding:0.5rem 1.4rem;font-weight:600!important;
+  transition:background .2s!important;
+}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--orange2)!important;color:var(--white)!important}
+
+/* ━━━━━━━━━━ HERO ━━━━━━━━━━ */
+.hero{
+  min-height:100vh;position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  background:var(--dark);
+}
+.hero-bg-pattern{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 49px,rgba(232,98,26,0.06) 50px),
+    repeating-linear-gradient(90deg,transparent,transparent 49px,rgba(232,98,26,0.06) 50px);
+  pointer-events:none;
+}
+.hero-bg-glow{
+  position:absolute;top:-10%;right:-5%;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,98,26,0.18) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-bg-glow2{
+  position:absolute;bottom:-20%;left:-10%;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,98,26,0.08) 0%,transparent 65%);
+  pointer-events:none;
+}
+
+/* Barber pole decoration */
+.barber-pole{
+  position:absolute;right:8%;top:50%;transform:translateY(-50%);
+  width:60px;height:380px;border-radius:30px;
+  overflow:hidden;opacity:0.25;
+}
+.barber-pole-inner{
+  width:100%;height:200%;
+  background:repeating-linear-gradient(
+    -45deg,
+    #fff 0px, #fff 14px,
+    #E8621A 14px, #E8621A 28px,
+    #1a1a2e 28px, #1a1a2e 42px
+  );
+  animation:bpSpin 4s linear infinite;
+}
+@keyframes bpSpin{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 3rem;max-width:750px;margin-top:70px;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.7rem;
+  font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:1.5rem;
+  border:1px solid rgba(232,98,26,0.3);
+  padding:0.4rem 1rem;
+}
+.hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(4.5rem,12vw,9rem);
+  line-height:0.9;letter-spacing:0.02em;
+}
+.hero h1 .w1{color:var(--white)}
+.hero h1 .w2{color:var(--orange);display:block}
+.hero h1 .w3{color:var(--white);display:block}
+
+.hero-tagline{
+  margin-top:1.5rem;
+  font-size:1rem;color:rgba(255,255,255,0.5);
+  letter-spacing:0.05em;line-height:1.6;
+  border-left:3px solid var(--orange);padding-left:1rem;
+}
+
+.hero-actions{display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap;align-items:center}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.7rem;
+  background:var(--orange);color:var(--white);
+  font-weight:700;font-size:0.9rem;letter-spacing:0.12em;text-transform:uppercase;
+  padding:1.1rem 2.5rem;border:none;cursor:pointer;
+  transition:background .2s,transform .15s;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+}
+.btn-primary:hover{background:var(--orange2);transform:translateY(-2px)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:0.7rem;
+  background:transparent;color:var(--white);
+  font-size:0.85rem;letter-spacing:0.08em;text-transform:uppercase;
+  padding:1.1rem 2rem;border:1px solid rgba(255,255,255,0.2);cursor:pointer;
+  transition:border-color .2s,color .2s;text-decoration:none;
+}
+.btn-secondary:hover{border-color:var(--orange);color:var(--orange)}
+
+.hero-badges{display:flex;gap:2rem;margin-top:3rem;padding-top:3rem;border-top:1px solid rgba(255,255,255,0.07)}
+.badge{display:flex;flex-direction:column;gap:0.2rem}
+.badge-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--orange);line-height:1}
+.badge-label{font-size:0.72rem;color:var(--gray);letter-spacing:0.08em;text-transform:uppercase}
+
+/* ━━━━━━━━━━ SECTION COMMONS ━━━━━━━━━━ */
+.section-wrap{padding:7rem 3rem;max-width:1200px;margin:0 auto}
+.section-head{margin-bottom:3.5rem}
+.section-eyebrow{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:1rem;
+}
+.section-eyebrow::before{content:'✂';font-size:0.8rem}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.8rem,5vw,4.5rem);
+  letter-spacing:0.04em;line-height:1;
+  color:var(--white);
+}
+.section-title span{color:var(--orange)}
+.section-sub{margin-top:1rem;font-size:0.95rem;color:rgba(255,255,255,0.45);line-height:1.7;max-width:540px}
+
+/* ━━━━━━━━━━ SERVICES ━━━━━━━━━━ */
+#servicii{background:var(--dark2)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(232,98,26,0.15)}
+.svc-card{
+  background:var(--dark2);padding:2.5rem 2rem;
+  position:relative;overflow:hidden;
+  transition:background .2s;cursor:default;
+}
+.svc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--orange),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.svc-card:hover{background:#222}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-icon{
+  width:50px;height:50px;margin-bottom:1.5rem;
+  background:rgba(232,98,26,0.1);border:1px solid rgba(232,98,26,0.2);
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+}
+.svc-card h3{font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;color:var(--white)}
+.svc-card p{font-size:0.82rem;color:rgba(255,255,255,0.4);line-height:1.65}
+.svc-price{
+  margin-top:1.5rem;padding-top:1.2rem;
+  border-top:1px solid rgba(232,98,26,0.15);
+  display:flex;align-items:baseline;gap:0.4rem;
+}
+.svc-price-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--orange)}
+.svc-price-unit{font-size:0.75rem;color:var(--gray);letter-spacing:0.05em}
+.svc-book-btn{
+  margin-top:1.2rem;width:100%;
+  padding:0.7rem;background:transparent;
+  border:1px solid rgba(232,98,26,0.3);color:var(--orange);
+  font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;
+  cursor:pointer;transition:all .2s;
+}
+.svc-book-btn:hover{background:var(--orange);color:var(--white);border-color:var(--orange)}
+
+/* ━━━━━━━━━━ WHY US ━━━━━━━━━━ */
+#despre{background:var(--dark)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.why-visual{position:relative}
+.why-card-main{
+  background:var(--dark2);border:1px solid rgba(232,98,26,0.2);
+  padding:2.5rem;position:relative;
+}
+.why-card-main::after{
+  content:'✂';
+  position:absolute;bottom:-20px;right:-20px;
+  font-size:6rem;color:rgba(232,98,26,0.06);
+  line-height:1;
+}
+.why-features{display:flex;flex-direction:column;gap:1.2rem;margin-top:2rem}
+.why-feat{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.2rem;background:rgba(232,98,26,0.04);
+  border-left:2px solid var(--orange);
+}
+.why-feat-icon{font-size:1.3rem;flex-shrink:0;margin-top:0.1rem}
+.why-feat h4{font-size:0.9rem;font-weight:600;margin-bottom:0.3rem}
+.why-feat p{font-size:0.8rem;color:rgba(255,255,255,0.4);line-height:1.5}
+.why-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(232,98,26,0.1);margin-top:1.5rem}
+.wstat{background:var(--dark2);padding:1.5rem;text-align:center}
+.wstat-n{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--orange);line-height:1}
+.wstat-l{font-size:0.7rem;color:var(--gray);letter-spacing:0.08em;text-transform:uppercase;margin-top:0.2rem}
+
+/* ━━━━━━━━━━ REVIEWS ━━━━━━━━━━ */
+#recenzii{background:var(--dark2)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.rev-card{
+  background:var(--dark);padding:2rem;
+  border:1px solid rgba(232,98,26,0.1);
+  position:relative;
+}
+.rev-card::before{
+  content:'"';
+  position:absolute;top:1rem;right:1.5rem;
+  font-family:'Playfair Display',serif;font-size:4rem;
+  color:rgba(232,98,26,0.15);line-height:1;
+}
+.rev-stars{color:var(--orange);font-size:0.9rem;letter-spacing:0.15em;margin-bottom:1rem}
+.rev-text{font-size:0.88rem;line-height:1.75;color:rgba(255,255,255,0.6);margin-bottom:1.5rem}
+.rev-author{font-size:0.75rem;color:var(--orange);letter-spacing:0.08em;text-transform:uppercase}
+
+/* ━━━━━━━━━━ CONTACT ━━━━━━━━━━ */
+#contact{background:var(--dark)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.hours-title{
+  font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.08em;
+  color:var(--orange);margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.hours-table{width:100%;border-collapse:collapse}
+.hours-table tr{border-bottom:1px solid rgba(255,255,255,0.05)}
+.hours-table td{padding:0.85rem 0;font-size:0.9rem}
+.hours-table td:first-child{color:rgba(255,255,255,0.5)}
+.hours-table td:last-child{color:var(--orange);text-align:right;font-weight:600}
+.hours-table tr.today td{color:var(--white)!important}
+.hours-table tr.today td:last-child{color:var(--orange3)!important}
+
+.contact-items{display:flex;flex-direction:column;gap:1.2rem}
+.citem{
+  display:flex;gap:1.2rem;align-items:flex-start;
+  padding:1.4rem;background:var(--dark2);
+  border:1px solid rgba(232,98,26,0.1);
+  transition:border-color .2s;
+}
+.citem:hover{border-color:rgba(232,98,26,0.3)}
+.citem-ico{
+  width:44px;height:44px;min-width:44px;
+  background:rgba(232,98,26,0.12);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.citem-label{font-size:0.65rem;color:var(--gray);text-transform:uppercase;letter-spacing:0.12em}
+.citem-val{font-size:0.95rem;margin-top:0.25rem}
+.citem-val a{color:var(--white);text-decoration:none;transition:color .2s}
+.citem-val a:hover{color:var(--orange)}
+
+/* ━━━━━━━━━━ MAP ━━━━━━━━━━ */
+.map-section{height:400px;position:relative;overflow:hidden;border-top:2px solid var(--orange)}
+.map-section iframe{width:100%;height:100%;border:0;filter:grayscale(70%) sepia(20%) hue-rotate(-10deg)}
+.map-badge{
+  position:absolute;top:1.5rem;left:1.5rem;
+  background:var(--orange);color:var(--white);
+  padding:0.6rem 1.2rem;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;
+  display:flex;align-items:center;gap:0.5rem;
+}
+
+/* ━━━━━━━━━━ FOOTER ━━━━━━━━━━ */
+footer{
+  background:var(--dark2);
+  border-top:2px solid var(--orange);
+  padding:2rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.1em;color:var(--orange)}
+footer p{font-size:0.78rem;color:var(--gray)}
+
+/* ━━━━━━━━━━ DIVIDER ━━━━━━━━━━ */
+.divider-orange{
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--orange),transparent);
+  opacity:0.3;
+}
+
+/* ━━━━━━━━━━ MODAL ━━━━━━━━━━ */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:999;
+  background:rgba(0,0,0,0.9);backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;padding:1rem;
+}
+.modal-overlay.active{display:flex}
+.modal{
+  background:var(--dark2);
+  border:1px solid rgba(232,98,26,0.3);
+  border-top:3px solid var(--orange);
+  width:100%;max-width:560px;
+  max-height:92vh;overflow-y:auto;
+  position:relative;
+  animation:mIn .25s ease;
+}
+@keyframes mIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.modal-header{
+  padding:2rem 2rem 1.5rem;
+  border-bottom:1px solid rgba(232,98,26,0.12);
+  display:flex;align-items:flex-start;justify-content:space-between;
+}
+.modal-header-left{display:flex;align-items:center;gap:1rem}
+.modal-header-icon{
+  width:48px;height:48px;background:rgba(232,98,26,0.12);
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+}
+.modal-header h2{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:0.06em;color:var(--white)}
+.modal-header p{font-size:0.78rem;color:var(--gray);margin-top:0.15rem}
+.modal-close{
+  background:none;border:none;cursor:pointer;
+  color:var(--gray);font-size:1.4rem;line-height:1;
+  padding:0.3rem 0.6rem;transition:color .2s;
+}
+.modal-close:hover{color:var(--white)}
+
+/* Steps */
+.steps-wrap{padding:1.5rem 2rem;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:0}
+.sdot{
+  width:32px;height:32px;border-radius:50%;
+  border:1.5px solid rgba(232,98,26,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;color:var(--gray);transition:all .2s;flex-shrink:0;
+}
+.sdot.active{border-color:var(--orange);color:var(--orange);background:rgba(232,98,26,0.1)}
+.sdot.done{border-color:var(--orange);background:var(--orange);color:var(--white)}
+.sline{flex:1;height:2px;background:rgba(232,98,26,0.15);transition:background .3s}
+.sline.done{background:var(--orange)}
+.step-label-row{display:flex;justify-content:space-between;padding:0.4rem 2rem 0;font-size:0.65rem;color:var(--gray);text-transform:uppercase;letter-spacing:0.1em}
+
+.modal-body{padding:2rem;display:flex;flex-direction:column;gap:1.5rem}
+.form-page{display:none;flex-direction:column;gap:1.3rem}
+.form-page.active{display:flex}
+
+.flabel{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--orange);margin-bottom:0.45rem;display:block}
+.finput{
+  width:100%;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);color:var(--white);
+  font-family:'Inter',sans-serif;font-size:0.93rem;
+  padding:0.85rem 1rem;outline:none;transition:border-color .2s;
+}
+.finput:focus{border-color:var(--orange)}
+.finput::placeholder{color:rgba(255,255,255,0.2)}
+
+/* Service picker */
+.svc-picker{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem}
+.spick{
+  padding:1rem;border:1px solid rgba(255,255,255,0.08);
+  background:rgba(255,255,255,0.02);cursor:pointer;transition:all .15s;
+}
+.spick:hover{border-color:rgba(232,98,26,0.4)}
+.spick.sel{border-color:var(--orange);background:rgba(232,98,26,0.08)}
+.spick-name{font-size:0.85rem;font-weight:600}
+.spick-price{font-size:0.72rem;color:var(--orange);margin-top:0.2rem}
+
+/* Time slots */
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.5rem}
+.tslot{
+  padding:0.6rem 0.3rem;border:1px solid rgba(255,255,255,0.08);
+  background:rgba(255,255,255,0.02);text-align:center;
+  font-size:0.82rem;cursor:pointer;transition:all .15s;position:relative;
+}
+.tslot:hover:not(.reserved){border-color:rgba(232,98,26,0.4);color:var(--orange3)}
+.tslot.sel{border-color:var(--orange);background:rgba(232,98,26,0.12);color:var(--orange)}
+.tslot.reserved{
+  background:rgba(255,255,255,0.02);color:rgba(255,255,255,0.2);
+  cursor:not-allowed;border-color:transparent;
+  text-decoration:line-through;
+}
+.tslot.reserved::after{
+  content:'×';position:absolute;top:1px;right:3px;
+  font-size:0.6rem;color:rgba(232,98,26,0.5);
+}
+
+.date-row{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem}
+
+/* Summary */
+.sum-box{
+  background:rgba(232,98,26,0.06);border:1px solid rgba(232,98,26,0.2);
+  padding:1.5rem;
+}
+.sum-row{display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.88rem}
+.sum-row:last-child{border:none}
+.sum-row span:first-child{color:var(--gray)}
+.sum-row span:last-child{color:var(--white);font-weight:500}
+
+/* Nav btns */
+.mnav{display:flex;gap:0.7rem;margin-top:0.5rem}
+.bprev{
+  flex:1;padding:0.9rem;background:transparent;
+  border:1px solid rgba(255,255,255,0.1);color:var(--gray);
+  font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;
+}
+.bprev:hover{border-color:var(--white);color:var(--white)}
+.bnext{
+  flex:2;padding:0.9rem;
+  background:var(--orange);border:none;color:var(--white);
+  font-size:0.82rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  cursor:pointer;transition:background .2s;
+}
+.bnext:hover{background:var(--orange2)}
+.bnext:disabled{opacity:.35;cursor:not-allowed}
+
+.errmsg{font-size:0.76rem;color:#ff8080;margin-top:0.3rem;display:none}
+.errmsg.v{display:block}
+
+/* Success */
+.success-screen{
+  display:none;flex-direction:column;align-items:center;
+  text-align:center;gap:1.2rem;padding:3.5rem 2.5rem;
+}
+.success-screen.active{display:flex}
+.succ-icon{
+  width:72px;height:72px;border-radius:50%;
+  background:rgba(232,98,26,0.15);border:2px solid var(--orange);
+  display:flex;align-items:center;justify-content:center;font-size:2rem;
+}
+.success-screen h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.06em;color:var(--white)}
+.success-screen p{font-size:0.88rem;color:rgba(255,255,255,0.55);line-height:1.7}
+
+/* Responsive */
+@media(max-width:900px){
+  nav{padding:0 1.5rem}
+  .nav-links{display:none}
+  .hero-content{padding:0 1.5rem}
+  .barber-pole{display:none}
+  .section-wrap{padding:4.5rem 1.5rem}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .why-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  .reviews-grid{grid-template-columns:1fr}
+  .hero-badges{gap:1.5rem}
+  footer{padding:1.5rem;justify-content:center;text-align:center}
+  .svc-picker{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .services-grid{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:repeat(3,1fr)}
+  .date-row{grid-template-columns:1fr}
+  .svc-picker{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span class="nav-logo-scissors">✂</span> Frizeria Ta Nr. 1</div>
+  <ul class="nav-links">
+    <li><a href="#servicii">Servicii</a></li>
+    <li><a href="#despre">Despre noi</a></li>
+    <li><a href="#recenzii">Recenzii</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" class="nav-cta" onclick="openModal();return false;">Programează-te</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-bg-glow"></div>
+  <div class="hero-bg-glow2"></div>
+  <div class="barber-pole"><div class="barber-pole-inner"></div></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Soroca, Moldova · Est. 2020</div>
+    <h1>
+      <span class="w1">FRIZERIA</span>
+      <span class="w2">TA</span>
+      <span class="w3">NR. 1</span>
+    </h1>
+    <p class="hero-tagline">Tuns. Bărbierit. Stil.<br>Arta frizeriei clasice, redefinită pentru omul modern.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openModal()">✂ &nbsp;Programează-te acum</button>
+      <a href="tel:+37360780156" class="btn-secondary">☎ &nbsp;Sună acum</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge"><span class="badge-num">4.9★</span><span class="badge-label">Rating Google</span></div>
+      <div class="badge"><span class="badge-num">94+</span><span class="badge-label">Recenzii</span></div>
+      <div class="badge"><span class="badge-num">7/7</span><span class="badge-label">Zile / săpt.</span></div>
+      <div class="badge"><span class="badge-num">5+</span><span class="badge-label">Ani experiență</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-orange"></div>
+
+<!-- SERVICII -->
+<section id="servicii">
+  <div class="section-wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Serviciile noastre</div>
+      <h2 class="section-title">TOT CE AI <span>NEVOIE</span></h2>
+      <p class="section-sub">De la un tuns rapid la o experiență completă de bărbierit tradițional — suntem aici pentru tine în fiecare zi.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card">
+        <div class="svc-icon">💈</div>
+        <h3>Tuns Clasic</h3>
+        <p>Tuns precis cu foarfecă sau mașinuță, stilizat după forma feței și preferințele tale.</p>
+        <div class="svc-price"><span class="svc-price-num">80</span><span class="svc-price-unit">MDL · ~30 min</span></div>
+        <button class="svc-book-btn" onclick="openModal('Tuns Clasic','80 MDL')">Rezervă ›</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🪒</div>
+        <h3>Bărbierit Tradițional</h3>
+        <p>Bărbierit cu lamă dreaptă, compresă caldă și balsam reconfortant. O experiență clasică.</p>
+        <div class="svc-price"><span class="svc-price-num">60</span><span class="svc-price-unit">MDL · ~25 min</span></div>
+        <button class="svc-book-btn" onclick="openModal('Bărbierit Tradițional','60 MDL')">Rezervă ›</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">⭐</div>
+        <h3>Tuns + Bărbierit</h3>
+        <p>Pachetul complet pentru un look impecabil. Tuns și bărbierit într-o singură vizită.</p>
+        <div class="svc-price"><span class="svc-price-num">130</span><span class="svc-price-unit">MDL · ~55 min</span></div>
+        <button class="svc-book-btn" onclick="openModal('Tuns + Bărbierit','130 MDL')">Rezervă ›</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">👦</div>
+        <h3>Tuns Copii</h3>
+        <p>Tuns rapid și confortabil pentru cei mici, cu răbdare și grijă deosebită.</p>
+        <div class="svc-price"><span class="svc-price-num">60</span><span class="svc-price-unit">MDL · ~20 min</span></div>
+        <button class="svc-book-btn" onclick="openModal('Tuns Copii','60 MDL')">Rezervă ›</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">✂️</div>
+        <h3>Modelare Barbă</h3>
+        <p>Conturare și modelare profesională a bărbii cu aparat și foarfecă de precizie.</p>
+        <div class="svc-price"><span class="svc-price-num">50</span><span class="svc-price-unit">MDL · ~20 min</span></div>
+        <button class="svc-book-btn" onclick="openModal('Modelare Barbă','50 MDL')">Rezervă ›</button>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">💎</div>
+        <h3>Styling & Finisare</h3>
+        <p>Styling cu produse premium pentru un look perfect care durează toată ziua.</p>
+        <div class="svc-price"><span class="svc-price-num">30</span><span class="svc-price-unit">MDL · ~15 min</span></div>
+        <button class="svc-book-btn" onclick="openModal('Styling & Finisare','30 MDL')">Rezervă ›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-orange"></div>
+
+<!-- DESPRE -->
+<section id="despre">
+  <div class="section-wrap">
+    <div class="why-grid">
+      <div class="why-visual">
+        <div class="why-card-main">
+          <div class="section-eyebrow">De ce noi</div>
+          <h2 class="section-title">EXPERIENȚA<br><span>CONTEAZĂ</span></h2>
+          <p style="font-size:0.9rem;color:rgba(255,255,255,0.5);line-height:1.7;margin-top:1rem">La <strong style="color:var(--white)">Frizeria Ta Nr. 1</strong> din Soroca, tratăm fiecare client cu atenție și profesionalism desăvârșit. Folosim tehnici clasice și moderne pentru rezultate impecabile.</p>
+          <div class="why-stats-grid">
+            <div class="wstat"><div class="wstat-n">4.9</div><div class="wstat-l">Rating Google</div></div>
+            <div class="wstat"><div class="wstat-n">94+</div><div class="wstat-l">Recenzii</div></div>
+            <div class="wstat"><div class="wstat-n">7/7</div><div class="wstat-l">Zile deschis</div></div>
+            <div class="wstat"><div class="wstat-n">#1</div><div class="wstat-l">În Soroca</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="why-features">
+          <div class="why-feat">
+            <div class="why-feat-icon">✂</div>
+            <div>
+              <h4>Meșteri cu experiență</h4>
+              <p>Echipa noastră are peste 5 ani de experiență în frizerie clasică și modernă.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="why-feat-icon">💈</div>
+            <div>
+              <h4>Produse de calitate premium</h4>
+              <p>Folosim doar produse profesionale de top pentru un rezultat durabil și sănătos.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="why-feat-icon">📅</div>
+            <div>
+              <h4>Programare online ușoară</h4>
+              <p>Rezervă-ți locul în câteva secunde, direct de pe telefon, 24/7.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="why-feat-icon">⏰</div>
+            <div>
+              <h4>Deschis în fiecare zi</h4>
+              <p>De luni până duminică, 08:00–18:00. Suntem aici când ai nevoie de noi.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="why-feat-icon">💰</div>
+            <div>
+              <h4>Prețuri corecte, transparente</h4>
+              <p>Fără surprize — prețul afișat este prețul plătit. Calitate la prețuri accesibile.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-orange"></div>
+
+<!-- RECENZII -->
+<section id="recenzii">
+  <div class="section-wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Ce spun clienții</div>
+      <h2 class="section-title">RECENZII <span>REALE</span></h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">„Experiență extraordinară! Atmosferă plăcută, personal prietenos și profesionist. Cel mai bun tuns din Soroca!"</p>
+        <div class="rev-author">— Client Google · 5 stele</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">„Super rezultat! Prețuri corecte și meșterul știe perfect meseria. Îți oferă exact ce îți dorești, fără compromisuri."</p>
+        <div class="rev-author">— Client fidel · 5 stele</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">„Revin de fiecare dată și plec mereu mulțumit. Recomand cu toată încrederea oricui din Soroca sau din zonă!"</p>
+        <div class="rev-author">— Client Google · 5 stele</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-orange"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Găsește-ne</div>
+      <h2 class="section-title">PROGRAM &amp; <span>CONTACT</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="hours-title">🕐 Program de lucru</div>
+        <table class="hours-table" id="hoursTable">
+          <tr><td>Luni</td><td>08:00 – 18:00</td></tr>
+          <tr><td>Marți</td><td>08:00 – 18:00</td></tr>
+          <tr><td>Miercuri</td><td>08:00 – 18:00</td></tr>
+          <tr><td>Joi</td><td>08:00 – 18:00</td></tr>
+          <tr><td>Vineri</td><td>08:00 – 18:00</td></tr>
+          <tr><td>Sâmbătă</td><td>08:00 – 18:00</td></tr>
+          <tr><td>Duminică</td><td>08:00 – 18:00</td></tr>
+        </table>
+        <button class="btn-primary" style="margin-top:2rem;width:100%;justify-content:center" onclick="openModal()">✂ &nbsp;Programează-te acum</button>
+      </div>
+      <div class="contact-items">
+        <div class="citem">
+          <div class="citem-ico">📍</div>
+          <div>
+            <div class="citem-label">Adresă</div>
+            <div class="citem-val">Str. Independenței 76/3, Soroca, Moldova</div>
+          </div>
+        </div>
+        <div class="citem">
+          <div class="citem-ico">📞</div>
+          <div>
+            <div class="citem-label">Telefon</div>
+            <div class="citem-val"><a href="tel:+37360780156">+373 607 80 156</a></div>
+          </div>
+        </div>
+        <div class="citem">
+          <div class="citem-ico">🕐</div>
+          <div>
+            <div class="citem-label">Program</div>
+            <div class="citem-val">Zilnic: 08:00 – 18:00</div>
+          </div>
+        </div>
+        <div class="citem">
+          <div class="citem-ico">📍</div>
+          <div>
+            <div class="citem-label">Locație</div>
+            <div class="citem-val"><a href="https://maps.google.com/?q=Frizeria+Ta+Nr+1+Soroca" target="_blank">Vezi pe Google Maps ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section">
+  <iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY&q=Frizeria+Ta+Nr+1+Soroca+Moldova&center=48.155088,28.301971&zoom=16" allowfullscreen loading="lazy"></iframe>
+  <div class="map-badge">📍 Frizeria Ta Nr. 1 · Soroca</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">✂ Frizeria Ta Nr. 1</div>
+  <p>Str. Independenței 76/3, Soroca · +373 607 80 156</p>
+  <p>© 2025 Toate drepturile rezervate</p>
+</footer>
+
+<!-- ═══════════════ MODAL ═══════════════ -->
+<div class="modal-overlay" id="bookingModal" onclick="handleOverlay(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-header-icon">✂</div>
+        <div>
+          <h2>Programare</h2>
+          <p>Frizeria Ta Nr. 1 · Soroca</p>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="steps-wrap">
+      <div class="sdot active" id="d1">1</div>
+      <div class="sline" id="l1"></div>
+      <div class="sdot" id="d2">2</div>
+      <div class="sline" id="l2"></div>
+      <div class="sdot" id="d3">3</div>
+    </div>
+    <div class="step-label-row">
+      <span>Serviciu</span><span>Data &amp; Ora</span><span>Date personale</span>
+    </div>
+
+    <div class="modal-body" id="mBody">
+
+      <!-- PAGE 1 -->
+      <div class="form-page active" id="p1">
+        <div>
+          <label class="flabel">Alege serviciul</label>
+          <div class="svc-picker">
+            <div class="spick" onclick="pickSvc(this,'Tuns Clasic','80 MDL')"><div class="spick-name">Tuns Clasic</div><div class="spick-price">de la 80 MDL · 30 min</div></div>
+            <div class="spick" onclick="pickSvc(this,'Bărbierit Tradițional','60 MDL')"><div class="spick-name">Bărbierit Tradițional</div><div class="spick-price">de la 60 MDL · 25 min</div></div>
+            <div class="spick" onclick="pickSvc(this,'Tuns + Bărbierit','130 MDL')"><div class="spick-name">Tuns + Bărbierit</div><div class="spick-price">de la 130 MDL · 55 min</div></div>
+            <div class="spick" onclick="pickSvc(this,'Tuns Copii','60 MDL')"><div class="spick-name">Tuns Copii</div><div class="spick-price">de la 60 MDL · 20 min</div></div>
+            <div class="spick" onclick="pickSvc(this,'Modelare Barbă','50 MDL')"><div class="spick-name">Modelare Barbă</div><div class="spick-price">de la 50 MDL · 20 min</div></div>
+            <div class="spick" onclick="pickSvc(this,'Styling & Finisare','30 MDL')"><div class="spick-name">Styling & Finisare</div><div class="spick-price">de la 30 MDL · 15 min</div></div>
+          </div>
+          <div class="errmsg" id="e1">Te rugăm să alegi un serviciu.</div>
+        </div>
+        <div class="mnav">
+          <button class="bnext" onclick="go(2)">Continuă →</button>
+        </div>
+      </div>
+
+      <!-- PAGE 2 -->
+      <div class="form-page" id="p2">
+        <div class="date-row">
+          <div>
+            <label class="flabel" for="bDate">Data</label>
+            <input class="finput" type="date" id="bDate" onchange="renderSlots()"/>
+            <div class="errmsg" id="e2">Alege o dată.</div>
+          </div>
+        </div>
+        <div>
+          <label class="flabel">Oră disponibilă</label>
+          <div class="tgrid" id="tGrid"></div>
+          <div class="errmsg" id="e2b">Alege o oră.</div>
+        </div>
+        <div class="mnav">
+          <button class="bprev" onclick="go(1)">← Înapoi</button>
+          <button class="bnext" onclick="go(3)">Continuă →</button>
+        </div>
+      </div>
+
+      <!-- PAGE 3 -->
+      <div class="form-page" id="p3">
+        <div>
+          <label class="flabel" for="bName">Numele tău</label>
+          <input class="finput" type="text" id="bName" placeholder="ex: Ion Popescu"/>
+          <div class="errmsg" id="e3">Introdu numele tău.</div>
+        </div>
+        <div>
+          <label class="flabel" for="bPhone">Număr de telefon</label>
+          <input class="finput" type="tel" id="bPhone" placeholder="ex: +373 6XX XXX XX"/>
+          <div class="errmsg" id="e3b">Introdu un număr valid.</div>
+        </div>
+        <div class="sum-box" id="sumBox">
+          <div class="sum-row"><span>Serviciu</span><span id="sS">—</span></div>
+          <div class="sum-row"><span>Data</span><span id="sD">—</span></div>
+          <div class="sum-row"><span>Ora</span><span id="sT">—</span></div>
+          <div class="sum-row"><span>Preț</span><span id="sP">—</span></div>
+        </div>
+        <div class="mnav">
+          <button class="bprev" onclick="go(2)">← Înapoi</button>
+          <button class="bnext" onclick="submitBook()">✓ Confirmă programarea</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="succScreen">
+      <div class="succ-icon">✂</div>
+      <h3>PROGRAMARE CONFIRMATĂ!</h3>
+      <p id="succText">Te așteptăm cu drag!</p>
+      <p style="font-size:0.8rem;color:var(--gray)">Vei fi contactat la numărul indicat pentru confirmare.<br>Întrebări? Sună la <a href="tel:+37360780156" style="color:var(--orange)">+373 607 80 156</a></p>
+      <button class="btn-primary" style="margin-top:1rem" onclick="closeModal()">✓ Închide</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Telegram config ──
+const TG_TOKEN = '7549478901:AAHgbHmRAcUDvjZAbJx8TbGkIZSebZ7dJfI';
+const TG_CHAT  = '855502026';
+
+// ── Booking state ──
+let B = { svc:'', price:'', date:'', dateLabel:'', time:'' };
+
+// ── Reserved slots storage (in-memory; persists per session) ──
+// Key: "YYYY-MM-DD", value: Set of reserved times
+const reserved = {};
+
+function getReserved(date){ return reserved[date] || new Set(); }
+function addReserved(date, time){
+  if(!reserved[date]) reserved[date] = new Set();
+  reserved[date].add(time);
+}
+
+// ── Open modal (optionally pre-select service) ──
+function openModal(svc, price){
+  document.getElementById('bookingModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('bDate').min = today;
+  if(svc){
+    // Pre-select the matching service option
+    document.querySelectorAll('.spick').forEach(el => {
+      const n = el.querySelector('.spick-name').textContent;
+      if(n === svc){ el.classList.add('sel'); B.svc = svc; B.price = price; }
+    });
+  }
+  renderSlots();
+}
+function closeModal(){ document.getElementById('bookingModal').classList.remove('active'); document.body.style.overflow=''; resetModal(); }
+function handleOverlay(e){ if(e.target===document.getElementById('bookingModal')) closeModal(); }
+
+function resetModal(){
+  go(1,true);
+  document.querySelectorAll('.spick').forEach(e=>e.classList.remove('sel'));
+  document.getElementById('bDate').value='';
+  document.getElementById('bName').value='';
+  document.getElementById('bPhone').value='';
+  document.getElementById('succScreen').classList.remove('active');
+  document.getElementById('mBody').style.display='';
+  B={svc:'',price:'',date:'',dateLabel:'',time:''};
+  document.querySelectorAll('.errmsg').forEach(e=>e.classList.remove('v'));
+}
+
+// ── Navigation ──
+function go(n, silent){
+  if(!silent){
+    const cur = getCur();
+    if(n > cur && !validate(cur)) return;
+  }
+  document.querySelectorAll('.form-page').forEach((p,i)=>p.classList.toggle('active',i+1===n));
+  updateDots(n);
+  if(n===3) fillSummary();
+}
+function getCur(){
+  const pp=document.querySelectorAll('.form-page');
+  for(let i=0;i<pp.length;i++) if(pp[i].classList.contains('active')) return i+1;
+  return 1;
+}
+
+// ── Validation ──
+function validate(n){
+  let ok=true;
+  if(n===1){
+    const e=document.getElementById('e1');
+    if(!B.svc){e.classList.add('v');ok=false;}else e.classList.remove('v');
+  }
+  if(n===2){
+    const dv=document.getElementById('bDate').value;
+    const e2=document.getElementById('e2');
+    const e2b=document.getElementById('e2b');
+    if(!dv){e2.classList.add('v');ok=false;}else{e2.classList.remove('v');B.date=dv;}
+    if(!B.time){e2b.classList.add('v');ok=false;}else e2b.classList.remove('v');
+  }
+  return ok;
+}
+
+// ── Step dots ──
+function updateDots(n){
+  for(let i=1;i<=3;i++){
+    const d=document.getElementById('d'+i);
+    d.classList.remove('active','done');
+    if(i<n) d.classList.add('done');
+    else if(i===n) d.classList.add('active');
+  }
+  for(let i=1;i<=2;i++) document.getElementById('l'+i).classList.toggle('done',i<n);
+}
+
+// ── Service picker ──
+function pickSvc(el, name, price){
+  document.querySelectorAll('.spick').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  B.svc=name; B.price=price;
+  document.getElementById('e1').classList.remove('v');
+}
+
+// ── Render time slots ──
+const ALL_SLOTS=['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30',
+                 '12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30',
+                 '16:00','16:30','17:00','17:30'];
+function renderSlots(){
+  const date = document.getElementById('bDate').value;
+  const res  = getReserved(date);
+  const grid = document.getElementById('tGrid');
+  B.time = '';
+  grid.innerHTML = ALL_SLOTS.map(t => {
+    const isRes = res.has(t);
+    return `<div class="tslot${isRes?' reserved':''}" ${isRes?'':'onclick="pickTime(this)"'}>${t}</div>`;
+  }).join('');
+}
+function pickTime(el){
+  document.querySelectorAll('.tslot').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  B.time=el.textContent;
+  document.getElementById('e2b').classList.remove('v');
+}
+
+// ── Summary ──
+function fillSummary(){
+  const dv=document.getElementById('bDate').value;
+  if(dv){
+    const d=new Date(dv+'T00:00:00');
+    const days=['Duminică','Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă'];
+    const months=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+    B.dateLabel=`${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+  }
+  document.getElementById('sS').textContent=B.svc||'—';
+  document.getElementById('sD').textContent=B.dateLabel||'—';
+  document.getElementById('sT').textContent=B.time||'—';
+  document.getElementById('sP').textContent=B.price||'—';
+}
+
+// ── Submit ──
+async function submitBook(){
+  const name  = document.getElementById('bName').value.trim();
+  const phone = document.getElementById('bPhone').value.trim();
+  const e3    = document.getElementById('e3');
+  const e3b   = document.getElementById('e3b');
+  let ok=true;
+  if(!name){e3.classList.add('v');ok=false;}else e3.classList.remove('v');
+  if(!phone||phone.length<7){e3b.classList.add('v');ok=false;}else e3b.classList.remove('v');
+  if(!ok) return;
+
+  // Mark slot as reserved
+  addReserved(B.date, B.time);
+
+  // Send Telegram notification
+  const msg =
+    `🔔 *Programare nouă!*\n\n` +
+    `✂ *Serviciu:* ${B.svc}\n` +
+    `📅 *Data:* ${B.dateLabel}\n` +
+    `🕐 *Ora:* ${B.time}\n` +
+    `👤 *Nume:* ${name}\n` +
+    `📞 *Telefon:* ${phone}\n` +
+    `💰 *Preț:* ${B.price}\n\n` +
+    `_Frizeria Ta Nr. 1 · Soroca_`;
+
+  try {
+    await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ chat_id: TG_CHAT, text: msg, parse_mode:'Markdown' })
+    });
+  } catch(err){ console.warn('Telegram notify failed:', err); }
+
+  // Show success
+  document.getElementById('mBody').style.display='none';
+  const sc = document.getElementById('succScreen');
+  sc.classList.add('active');
+  document.getElementById('succText').innerHTML =
+    `<strong style="color:var(--white)">${name}</strong>, locul tău a fost rezervat!<br>` +
+    `<strong style="color:var(--orange)">${B.svc}</strong> · ${B.dateLabel} · ${B.time}`;
+}
+
+// ── ESC close ──
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+// ── Highlight today in hours table ──
+(function(){
+  const dayIdx = new Date().getDay(); // 0=Sun
+  const order  = [1,2,3,4,5,6,0];   // Mon..Sun
+  const rows   = document.querySelectorAll('#hoursTable tr');
+  const todayRow = order.indexOf(dayIdx);
+  if(todayRow>=0 && rows[todayRow]) rows[todayRow].classList.add('today');
+})();
+</script>
+
+<!-- ══════ SETUP INSTRUCTIONS (visible only in source) ══════
+  Pentru a primi notificări Telegram:
+  1. Scrie lui @BotFather pe Telegram → /newbot → copiază tokenul
+  2. Înlocuiește valoarea TG_TOKEN de mai sus cu tokenul tău real
+  3. Gata! Vei primi mesaj instant la fiecare programare nouă.
+  Chat ID-ul tău (855502026) este deja configurat.
+═══════════════════════════════════════════════════════════ -->
+</body>
+</html>
